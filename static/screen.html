@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rozvrh</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div>
+        <div class="brandline"><span class="brandmark"></span><span class="sub">BUEM · Rozvrh</span></div>
+        <div class="roomname" id="roomname">Miestnosť</div>
+        <h1 class="title" id="title">Rozvrh na dnes</h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="hdr-right">
+	  <img src="/static/logo.png" alt="Logo" class="logo" id="logo">
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+      </div>
+    </header>
+    <section class="main">
+      <div class="nowcard" id="nowCard">
+        <div class="help">Teraz neprebieha žiadna hodina</div>
+      </div>
+      <div class="list" id="list" aria-live="polite"></div>
+    </section>
+    <div class="footer">
+      <div id="footleft"></div>
+      <div id="footright"></div>
+    </div>
+  </div>
+  <script src="/static/screen.js"></script>
+</body>
+</html>

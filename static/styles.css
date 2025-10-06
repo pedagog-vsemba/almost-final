@@ -1,0 +1,104 @@
+/* BUEM style — light gradient, green accent #00792c, Segoe UI */
+:root {
+
+  --bg1: #f0f9ff;
+  --bg2: #e6f5eb;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #007c31;
+  --shadow: 0 6px 28px rgba(2, 6, 23, .12);
+}
+html, body {
+  height: 100%; margin: 0;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--fg);
+  font: 500 22px/1.45 "Segoe UI", Tahoma, Verdana, system-ui, -apple-system;
+}
+.wrap { min-height: 100%; display: flex; flex-direction: column; padding: 24px; box-sizing: border-box; }
+.hdr { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; margin-bottom: 16px;
+  border-bottom: 4px solid rgba(0,121,44,.1); padding-bottom: 12px; }
+.brandline { display:flex; align-items:center; gap:12px; }
+.brandmark { width: 18px; height: 18px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 6px rgba(0,121,44,.15); }
+.roomname { font-size: 155px; font-weight: 800; margin: 2px 0 6px 0; }
+.title { margin: 0; font-size: 44px; letter-spacing: .2px; }
+.sub { color: var(--muted); }
+.clock { font-size: 42px; font-variant-numeric: tabular-nums; text-align: right; }
+.date { color: var(--muted); text-align: right; }
+.main { display: grid; grid-template-rows: auto 1fr; gap: 16px; flex: 1; min-height: 0; }
+.nowcard { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); border: 1px solid rgba(2,6,23,.06); }
+.nowtop { display: grid; grid-template-columns: 160px 1fr 260px; gap: 12px; align-items: center; }
+.badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(2,6,23,.06); color: var(--fg); }
+.badge--accent { background: var(--accent); color: #fff; font-weight: 800; }
+.course { font-size: 38px; font-weight: 800; }
+.meta { color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 10px; overflow: auto; padding-right: 6px; }
+.row { display: grid; grid-template-columns: 140px 140px 1fr 260px; gap: 10px; align-items: center;
+  background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); border: 1px solid rgba(2,6,23,.06); }
+.row.now { outline: 3px solid rgba(0,121,44,.65); }
+.row.past { opacity: .6; }
+.notes { color: var(--accent); font-weight: 700; }
+.footer { margin-top: 10px; display: flex; justify-content: space-between; color: var(--muted); }
+.help { color: var(--muted); font-size: 20px; }
+@media (max-height: 1850px){ .course{font-size:34px} .title{font-size:40px} .clock{font-size:40px} }
+/* === Animations & micro-interactions === */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,121,44,.00); }
+  50%       { box-shadow: 0 0 0 14px rgba(0,121,44,.08); }
+}
+/* мягкий «пульс» для текущей пары и карточки «сейчас» */
+.nowcard,
+.row.now { animation: pulse 3.2s ease-in-out infinite; }
+
+@keyframes slideFadeIn {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.995); filter: saturate(0.96); }
+  60%  { opacity: 1; transform: translateY(0)   scale(1.000); filter: saturate(1); }
+  100% { opacity: 1; transform: translateY(0)   scale(1.000); filter: saturate(1); }
+}
+/* плавное появление строк расписания при каждом обновлении */
+.row.enter {
+  /* Чуть дольше и мягче кривая — без «рывков» */
+  animation: enterSmooth .3s cubic-bezier(.22,.61,.36,1) both;
+  will-change: transform, opacity, filter; /* подсказка движку для плавности */
+}
+
+@keyframes popIn {
+  0%   { transform: scale(.985); opacity: 0; }
+  100% { transform: scale(1);     opacity: 1; }
+}
+/* мягкий «поп-ин» для карточки «сейчас» при перерисовке */
+.nowcard.pop { animation: popIn .25s ease-out both; }
+
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+/* живой значок слева от логотипа */
+.brandmark{
+  background: linear-gradient(90deg, var(--accent), #36a269, var(--accent));
+  background-size: 200% 100%;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(0,0,0,0); }
+  50%      { text-shadow: 0 0 14px rgba(0,121,44,.25); }
+}
+/* часики чуть «дышат» */
+.clock { animation: glow 6s ease-in-out infinite; }
+
+@keyframes flash {
+  from { background: rgba(0,121,44,.12); border-radius: 8px; }
+  to   { background: transparent; }
+}
+/* короткая вспышка при обновлении данных */
+/*.flash { animation: flash .6s ease-out; }
+
+
+/* уважение к настройкам ОС: без анимаций при reduce-motion */
+@media (prefers-reduced-motion: reduce){
+  * { animation: none !important; transition: none !important; }
+}
+.hdr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.logo      { height: 125px; width: auto; object-fit: contain; display: block; }
+.logo { margin-top: -275px; }
